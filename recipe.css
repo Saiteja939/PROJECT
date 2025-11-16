@@ -1,0 +1,312 @@
+/*
+* Prefixed by https://autoprefixer.github.io
+* PostCSS: v7.0.29,
+* Autoprefixer: v9.7.6
+* Browsers: last 4 version
+*/
+
+/*
+ * Recipe Page Styles
+ */
+.recipe-header {
+  background-color: rgba(63,125,32,0.15);
+}
+#image_upload_btn {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+}
+.recipe-title {
+  color: #8E4585;
+  margin: 20px 0;
+  /* Makes the title respond to viewport width to fill the space
+     better while preventing it from getting too big or small */
+  font-size: calc(20px + 2vw);
+  text-align: center;
+}
+.recipe-author {
+  color: #3F7D20;
+  text-align: center;
+}
+.recipe-author a {
+  color: #8E4585;
+}
+.recipe-author a:hover {
+  color: #9F54B0;
+}
+.recipe-rating {
+  margin: 10px 0;
+  color: #8E4585;
+  text-align: center;
+}
+.recipe-rating .star i {
+  font-size: 35px;
+}
+.recipe-header-sub {
+  color: #3F7D20;
+  text-align: center;
+}
+.recipe-header-sub div:not(:last-child) {
+  border-right: 1px solid #3F7D20;
+}
+.recipe-header-sub p i {
+  color: #3F7D20;
+  font-size: 50px;
+}
+.recipe-header-sub span {
+  font-size: calc(20px + 0.5vw);
+}
+.recipe-description {}
+.recipe-rating-form .star i {
+  font-size: 3em;
+}
+#recipe_comment_form {
+  position: relative;
+}
+#recipe_comment_form .preloader-wrapper {
+  position: absolute;
+  top :0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: auto;
+}
+.ingredient-text {
+  color: #0D0A0B;
+}
+/* Crosses out checked ingredients */
+.ingredient-check:checked + .ingredient-text {
+  text-decoration: line-through;
+}
+input[type="checkbox"].ingredient-check:checked + span:before {
+  border-right: 2px solid #8E4585;
+  border-bottom: 2px solid #8E4585;
+}
+/* Removes ordered list numbering so custom numbers can be displayed. */
+ol.collection {
+  list-style: none;
+  counter-reset: list-counter;
+  padding: 0;
+}
+ol.collection li {
+  list-style: none;
+  padding: 0;
+}
+ol.collection span.collection-item {
+  display: block;
+  counter-increment: list-counter;
+  font-size: 1rem;
+  padding-left: 50px;
+  color: #0D0A0B;
+}
+/* Adds custom styled list numbers before the HTML content. */
+ol.collection span.collection-item::before {
+  content: counter(list-counter);
+  text-align: center;
+  color: #8E4585;
+  position: absolute;
+  left: 10px;
+  margin-top: -5px;
+  line-height: 30px;
+  background-color: white;
+  border: 1px solid #8E4585;
+  border-radius: 50%;
+  height: 30px;
+  width: 30px;
+}
+/* Gives a highlight effect on a selected step so the user can highlight
+   the current step they're following. */
+ol.collection .collection-item:hover,
+ol.collection input:checked + label .collection-item {
+  background-color: rgba(63,125,32,0.15);
+}
+ol.collection input:checked + label .collection-item::before
+{
+  color: #F3FCF0;
+  background-color: #8E4585;
+}
+/*
+ * Comments
+ */
+#recipe_comments_wrapper {
+  margin-bottom: 50px;
+}
+.comment-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-flow: row;
+          flex-flow: row;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+  margin: 25px 10px;
+}
+.comment-author {
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+  -ms-flex-preferred-size: 100%;
+      flex-basis: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+.comment-author > a {
+  text-decoration: none;
+  color: #3F7D20;
+}
+.comment-author > a:hover {
+  color: #8E4585;
+}
+.delete-comment {
+  position: absolute;
+  cursor: pointer;
+  right: 0;
+  top: 0;
+}
+.comment-box {
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+  -ms-flex-preferred-size: 100%;
+      flex-basis: 100%;
+  position: relative;
+  background-color: white;
+  -webkit-box-shadow: 0 0 5px #0D0A0B;
+          box-shadow: 0 0 5px #0D0A0B;
+  border-radius: 25px 25px 25px 25px;
+}
+
+#recipe_comments_wrapper .comment-box {
+  padding: 15px;
+}
+/*
+ * Recipe toolbar and favorite element
+ */
+#recipe_toolbar {
+  position: absolute;
+  margin: 5px;
+}
+#recipe_favorite_form {
+  display: inline-block;
+}
+#recipe_favorite > input[type="checkbox"] ~ .material-icons::after {
+  content: "favorite_border";
+}
+#recipe_favorite > input[type="checkbox"]:checked ~ .material-icons::after {
+  content: "favorite";
+}
+/*
+ * Delete recipe modal
+ */
+.modal-content {
+  background-color: #F3FCF0;
+  color: #0D0A0B;
+}
+.modal-content h4 {
+  color: #3F7D20;
+}
+.modal .modal-footer {
+  background-color: #F3FCF0;
+}
+#delete_form {
+  display: inline-block;
+}
+#delete_form a,
+#delete_form button {
+  font-size: 25px;
+}
+.modal-close {
+  padding-top: 1px;
+}
+/*
+ * Add/Edit recipe page
+ */
+input#recipe_image {
+  background-color: rgba(243,252,240,0.9);
+}
+#steps .collection-item,
+#ingredients .collection-item {
+  position: relative;
+}
+.remove-list-item {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 25px;
+  height: 25px;
+  background-color: transparent;
+  color: #0D0A0B;
+  cursor: pointer;
+}
+.remove-list-item:hover {
+  background-color: #8E4585;
+  color: #F3FCF0;
+}
+
+/* Mobile screens < 600px */
+/* Tablet screens 600px - 991px */
+@media only screen and (min-width: 600px) {
+  .comment-author {
+    -webkit-box-flex: 1;
+        -ms-flex: 1;
+            flex: 1;
+    -ms-flex-preferred-size: 25%;
+        flex-basis: 25%;
+    -webkit-box-pack: end;
+        -ms-flex-pack: end;
+            justify-content: flex-end;
+  }
+  .delete-comment {
+    right: 0;
+    top: 0;
+  }
+  .comment-box {
+    -webkit-box-flex: 1;
+        -ms-flex: 1;
+            flex: 1;
+    -ms-flex-preferred-size: 74%;
+        flex-basis: 74%;
+    margin-left: 1%;
+    border-radius: 2px 25px 25px 25px;
+  }
+}
+/* Desktop screens 992px - 1199px */
+@media only screen and (min-width: 992px) {
+  .comment-author {
+    -webkit-box-flex: 1;
+        -ms-flex: 1;
+            flex: 1;
+    -ms-flex-preferred-size: 20%;
+        flex-basis: 20%;
+    -webkit-box-pack: end;
+        -ms-flex-pack: end;
+            justify-content: flex-end;
+  }
+  .delete-comment {
+    right: 0;
+    top: 0;
+  }
+  .comment-box {
+    -webkit-box-flex: 1;
+        -ms-flex: 1;
+            flex: 1;
+    -ms-flex-preferred-size: 79%;
+        flex-basis: 79%;
+    margin-left: 1%;
+    border-radius: 2px 25px 25px 25px;
+  }
+}

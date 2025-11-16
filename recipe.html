@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+{% from "star-rating.html" import generate_star_rating_display,
+                                  generate_star_rating_control %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/recipe.css') }}">
+{% endblock %}
+
+{% block content %}
+  <div class="container vpad">
+    <input id="recipeId" type="hidden" value="{{ recipe._id }}">
+    {# RECIPE TOOLBAR #}
+      {% if session.user %}
+        <div id="recipe_toolbar">
+          <form id="recipe_favorite_form"
+            method="POST" action="{{ url_for('ajax_favorite') }}">
+
+            <input name="recipeId" type="hidden" value="{{ recipe._id }}">
+
+            <label id="recipe_favorite"
+              data-path="url_for('ajax_favorite')"
+              class="btn-floating btn-large btn-plum">
+
+              <input
+                name="favorite"
+                type="checkbox"
+                {{ 'checked' if interaction.favorited }}/>
+              <i class="material-icons"></i>
+            </label>
+          </form>
+
+          {% if ( (session.user == recipe.author) or (session.userrole == 'admin')) %}
+            <a id="recipe_edit" href="{{ url_for('edit_recipe', pageid=recipe.pageid) }}"
+              class="btn-floating btn-large btn-plum">
+              <i class="material-icons">edit</i>
+            </a>
+            <a href="#delete_recipe" class="btn-floating btn-large btn-plum modal-trigger">
+              <i class="material-icons">delete_outline</i>
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    {# END RECIPE TOOLBAR #}
+
+    {# RECIPE HEADER #}
+    <div class="row recipe-header">
+      <div class="col s12 l6 recipe-header-img">
+        <img src="{{ recipe.image }}" alt="{{ recipe.name }} header image">
+      </div>
+
+      <div class="col s12 l6">
+        <div class="row">
+          <div class="col s12">
+            <h1 class="recipe-title">{{ recipe.title }}</h1>
+            <div class="recipe-author">
+              <a href="{{ url_for('profile', username=recipe.author) }}">
+                {{ recipe.author }}
+              </a>
+            </div>
+            <div class="recipe-rating">
+              {{ generate_star_rating_display(recipe.rating[0], false) }}
+            </div>
+          </div>
+        </div>
+
+        <div class="row recipe-header-sub">
+          <div class="col s6">
+            <p><i class="material-icons">access_time</i></p>
+            <span>
+              {{ (recipe.time / 60)|int }}:{{ '%02d' % (recipe.time % 60) }}
+            </span>
+          </div>
+          <div class="col s6">
+            <p><i class="material-icons">restaurant</i></p>
+            <span>{{ recipe.servings }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    {# END RECIPE HEADER #}
+
+    <hr class="row section-divider">
+
+    {# RECIPE CONTENT #}
+    <div class="row">
+      <div class="col s12 recipe-description">{{ recipe.description }}</div>
+    </div>
+    <div class="row">
+      <div class="col s12">
+        <ul class="plum-tabs tabs">
+          <li class="tab col s6">
+            <a href="#Recipe_Ingredients" class="active">Ingredients</a>
+          </li>
+          <li class="tab col s6">
+            <a href="#Recipe_Method">Method</a>
+          </li>
+        </ul>
+      </div>
+      <div id="Recipe_Ingredients" class="col s12">
+        {% if recipe.ingredients|length > 0 %}
+          <ul class="collection">
+            {% for ingredient in recipe.ingredients %}
+              <li class="collection-item">
+                <label>
+                  <input class="ingredient-check" type="checkbox">
+                  <span class="ingredient-text">{{ ingredient }}</span>
+                </label>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+      <div id="Recipe_Method" class="col s12">
+        {% if recipe.steps|length > 0 %}
+          <ol class="collection">
+            {% for step in recipe.steps %}
+              <li>
+                <input name="step-check" type="radio" id="step-{{ loop.index }}">
+                <label for="step-{{ loop.index }}">
+                  <span class="collection-item">{{ step }}</span>
+                </label>
+              </li>
+            {% endfor %}
+          </ol>
+        {% endif %}
+      </div>
+    </div>
+    <hr class="row section-divider">
+    {# END RECIPE CONTENT #}
+
+    {# USER COMMENT FORM #}
+    {# Only logged in users can comment on and rate recipes. #}
+    {% if session.user %}
+    <div class="row">
+      <span class="col s12">{{ session.user }}</span>
+    </div>
+    {# Recipe author shouldn't be able to rate their own recipe #}
+    {% if session.user != recipe.author %}
+      <div class="row">
+        <form id="recipe_rating_form" class="col s12 recipe-rating-form"
+          method="POST" action="{{ url_for('ajax_rating') }}">
+
+          <input name="recipeId" type="hidden" value="{{ recipe._id }}">
+          {{ generate_star_rating_control(interaction.rating) }}
+
+          <div class="preloader-wrapper small active hide">
+            <div class="spinner-layer spinner-green-only">
+              <div class="circle-clipper left">
+                <div class="circle"></div>
+              </div><div class="gap-patch">
+                <div class="circle"></div>
+              </div><div class="circle-clipper right">
+                <div class="circle"></div>
+              </div>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    {% endif %}
+
+    <div class="row">
+      <form id="recipe_comment_form" class="col s12 recipe-comment-form"
+        method="POST" action="{{ url_for('ajax_comment') }}">
+
+        <div class="preloader-wrapper big active hide">
+          <div class="spinner-layer spinner-green-only">
+            <div class="circle-clipper left">
+              <div class="circle"></div>
+            </div><div class="gap-patch">
+              <div class="circle"></div>
+            </div><div class="circle-clipper right">
+              <div class="circle"></div>
+            </div>
+          </div>
+        </div>
+
+        <input name="recipeId" type="hidden" value="{{ recipe._id }}">
+
+        <div class="row">
+          <div class="col s12 input-field">
+            <textarea id="recipe_comment" name="comment"
+              class="materialize-textarea" required></textarea>
+            <label for="recipe-comment">Comment</label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col s12">
+            <button id="submit_comment" type="submit" name="submit_comment"
+              class="btn-small">
+              Submit
+            </button>
+            <button id="cancel_comment" type="reset" name="cancel_comment"
+              class="btn-small">
+              Cancel
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <hr class="row section-divider">
+    {% endif %}
+    {# END USER COMMENT FORM #}
+
+    {# COMMENTS #}
+    <div class="row">
+      <h4 class="col s12 section-header">Comments</h4>
+      <hr class="col s12 section-divider"/>
+    </div>
+    {# renders comments in reverse order (newest first) #}
+    <div id="recipe_comments_wrapper" data-delete-comment="{{ url_for('ajax_delete_comment') }}">
+    {% for comment in recipe.comments %}
+      <div class="comment-wrapper">
+        <div class="comment-author">
+          <a href="{{ url_for('profile', username=comment.author) }}">{{- comment.author -}}</a>
+        </div>
+        <div class="comment-box">
+          <p class="comment-content">{{ comment.text }}</p>
+          {% if ( (session.user == recipe.author) or (session.userrole == 'admin')) %}
+            <a class="delete-comment btn-floating btn-small btn-plum">
+              <i class="material-icons">delete_outline</i>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+    </div>
+    {# END COMMENTS #}
+  </div>
+
+  {# Delete Modal Dialog #}
+  <div id="delete_recipe" class="modal">
+    <div class="modal-content">
+      <h4>Delete Recipe?</h4>
+      <p>
+        Are you sure you want to delete: {{ recipe.title }}?
+      </p>
+    </div>
+    <div class="modal-footer">
+      <form id="delete_form" action="{{ url_for('delete_recipe') }}" method="POST">
+        <input type="hidden" name="recipeId" value="{{ recipe._id }}">
+        <input type="hidden" name="recipeTitle" value="{{ recipe.title }}">
+        <button type="submit" class="waves-effect waves-red btn-flat">Yes</button>
+        <a href="#!" class="modal-close waves-effect waves-green btn-flat">No</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/recipes.js') }}"></script>
+{% endblock %}
